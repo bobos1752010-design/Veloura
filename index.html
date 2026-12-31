@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veloura AI</title>
+<style>
+body{font-family:Arial;background:#fff5f5;margin:0;padding:15px}
+.box{max-width:550px;margin:auto;background:white;padding:20px;border-radius:20px;text-align:center}
+h1{color:#800020}
+#chatBox{height:300px;overflow-y:auto;border:1px solid #ddd;border-radius:12px;padding:10px;text-align:right;background:#fdf0f2}
+.msg{margin:8px 0;padding:10px;border-radius:12px}
+.user{background:#800020;color:white;margin-left:40px}
+.ai{background:white;border:1px solid #800020;margin-right:20px}
+input{width:70%;padding:12px;border:2px solid #800020;border-radius:12px}
+button{background:#800020;color:white;border:none;padding:12px 18px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>✨ Veloura AI ✨</h1>
+<p>اسأليني أي حاجة، زي ChatGPT</p>
+<div id="chatBox"><div class="msg ai">أهلا بيكي في Veloura ❤️ اسأليني أي حاجة!</div></div><br>
+<input id="q" placeholder="اكتبي سؤالك هنا...">
+<button onclick="send()">ابعت ➤</button>
+</div>
+<script>
+async function send(){
+ let input=document.getElementById('q');
+ let text=input.value.trim();
+ if(!text) return;
+ let box=document.getElementById('chatBox');
+ box.innerHTML+='<div class="msg user">'+text+'</div>';
+ input.value='';
+ box.innerHTML+='<div class="msg ai" id="loading">بفكر... ⏳</div>';
+ try{
+  let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('ردي بالعربي المصري، بطريقة حلوة: '+text));
+  let ans=await res.text();
+  document.getElementById('loading').remove();
+  box.innerHTML+='<div class="msg ai">'+ans+'</div>';
+ }catch(e){
+  document.getElementById('loading').remove();
+  box.innerHTML+='<div class="msg ai">معلش، النت ضعيف، جربي تاني ❤️</div>';
+ }
+ box.scrollTop=box.scrollHeight;
+}
+document.getElementById('q').addEventListener('keypress',function(e){ if(e.key==='Enter') send(); });
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
