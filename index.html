@@ -45,7 +45,7 @@ async function send(){
  input.value='';
  box.innerHTML+='<div class="msg ai" id="loading">بفكر... ⏳</div>';
  const btn=document.getElementById('btn');
-  let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(text)+'?system='+encodeURIComponent('انت Veloura بنت لطيفة مصرية، ردي بالعامية المصرية باختصار ولطف، لا تقولي انك نيموترون او NVIDIA، انتي Veloura.')+'&model=openai-fast');let j=await res.json();let ans=j||'مش عارفة أرد دلوقتي';
+  let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(text)+'?system='+encodeURIComponent('انت Veloura بنت لطيفة مصرية، ردي بالعامية المصرية باختصار ولطف، لا تقولي انك نيموترون او NVIDIA، انتي Veloura.')+'&model=openai-fast');let ans=await res.text();
   let ans=await res.text();
   document.getElementById('loading').remove();
   box.innerHTML+='<div class="msg ai">'+ans+'</div>';
