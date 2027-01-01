@@ -44,8 +44,8 @@ async function send(){
  box.innerHTML+='<div class="msg user">'+text+'</div>';
  input.value='';
  box.innerHTML+='<div class="msg ai" id="loading">بفكر... ⏳</div>';
- try{
-  let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('ردي بالعربي المصري، بطريقة حلوة: '+text));
+ const btn=document.getElementById('btn');
+  let key=localStorage.getItem('vkey');if(!key){key=prompt('حطي مفتاح Secret:');if(key)localStorage.setItem('vkey',key);}let res=await fetch('https://gen.pollinations.ai/text/openai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({messages:[{role:'system',content:'انت Veloura بنت لطيفة مصرية، ردي بالعامية المصرية باختصار ولطف، لا تقولي انك نيموترون او NVIDIA، انتي Veloura.'},{role:'user',content:text}]})});let j=await res.json();let ans=j.choices[0].message.content;
   let ans=await res.text();
   document.getElementById('loading').remove();
   box.innerHTML+='<div class="msg ai">'+ans+'</div>';
